@@ -26,6 +26,9 @@ namespace http_monitor
 
         /// Ancho máximo en caracteres '*' de la barra del histograma.
         int barWidth = 20;
+
+        /// Si es true, listar interfaces disponibles y salir sin capturar.
+        bool listInterfaces = false;
     };
 
 } // namespace http_monitor

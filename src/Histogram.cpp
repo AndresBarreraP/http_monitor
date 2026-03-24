@@ -90,7 +90,10 @@ namespace http_monitor
 
     std::string Histogram::build_bar(uint64_t value, uint64_t maxValue) const 
     { 
-        if (maxValue == 0) return std::string("*");
+        if (maxValue == 0) 
+        { 
+            return std::string("*"); 
+        }
         const int stars = std::max(1, static_cast<int>(
             std::round(static_cast<double>(value) /
                 static_cast<double>(maxValue) * m_cfg.barWidth)));

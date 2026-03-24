@@ -19,17 +19,17 @@ namespace http_monitor
      */
     class ArgsParser 
     {
-        public:
-            /**
-             * @brief Parsea argc/argv y llena cfg.
-             */
-            bool parse_cli(int argc, char* argv[], Config& cfg); 
+    public:
+        /**
+            * @brief Parsea argc/argv y llena cfg.
+            */
+        bool parse_cli(int argc, char* argv[], Config& cfg); 
 
-        private:
-            /**
-             * @brief Imprime el mensaje de uso en stdout.
-             */
-            void print_usage() const; 
+    private:
+        /**
+            * @brief Imprime el mensaje de uso en stdout.
+            */
+        void print_usage() const; 
     };
 
 } // namespace http_monitor

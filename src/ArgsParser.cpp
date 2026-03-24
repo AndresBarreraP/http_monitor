@@ -5,14 +5,21 @@
 namespace http_monitor 
 {
     bool ArgsParser::parse_cli(int argc, char* argv[], Config& cfg) 
-    {
-        for (int i = 1; i < argc; ++i) {
+    { 
+        for (int i = 1; i < argc; ++i) 
+        {
             std::string s__arg(argv[i]);
 
             if (s__arg == "--help" || s__arg == "-h") 
             {
                 print_usage();
                 return false;
+            }
+
+            if (s__arg == "--list-interfaces") 
+            {
+                cfg.listInterfaces = true;
+                return true;
             }
 
             if (s__arg.size() > 3 &&
@@ -33,10 +40,7 @@ namespace http_monitor
             try 
             {
                 int val = std::stoi(s__arg);
-                if (val <= 0) 
-                {
-                    throw std::invalid_argument("debe ser positivo");
-                }
+                if (val <= 0) throw std::invalid_argument("debe ser positivo");
                 cfg.durationSecs = val;
             }
             catch (const std::exception&) 
@@ -50,15 +54,20 @@ namespace http_monitor
     void ArgsParser::print_usage() const 
     { 
         std::cout
-            << "\nUso: http-monitor [/L:<ruta>] [-i <interfaz>] [<segundos>]\n\n"
-            << "  /L:<ruta>      Escribe el resumen en este archivo (y en stdout)\n"
-            << "  -i <interfaz>  Interfaz de red (por defecto: primer dispositivo no-loopback)\n"
-            << "  <segundos>     Duración de captura en segundos (por defecto: 30)\n"
-            << "  --help / -h    Muestra esta ayuda\n\n"
-            << "Ejemplos:\n"
+            << "\nUso: http-monitor [opciones] [<segundos>]\n\n"
+            << "Opciones:\n"
+            << "  /L:<ruta>           Escribe el resumen en este archivo (y en stdout)\n"
+            << "  -i <interfaz>       Interfaz por nombre, descripcion parcial o GUID\n"
+            << "  --list-interfaces   Lista todas las interfaces disponibles y sale\n"
+            << "  <segundos>          Duracion de captura en segundos (por defecto: 30)\n"
+            << "  --help / -h         Muestra esta ayuda\n\n"
+            << "Ejemplos Linux:\n"
             << "  sudo ./http-monitor 60\n"
-            << "  sudo ./http-monitor /L:/var/log/http_monitor.log 30\n"
-            << "  sudo ./http-monitor /L:./captura.log -i eth0 120\n\n";
+            << "  sudo ./http-monitor --list-interfaces\n"
+            << "  sudo ./http-monitor -i eth0 /L:captura.log 60\n\n"
+            << "Ejemplos Windows (como Administrador):\n"
+            << "  http-monitor.exe --list-interfaces\n"
+            << "  http-monitor.exe -i \"Wi-Fi\" /L:captura.log 60\n\n";
     }
 
 } // namespace http_monitor
